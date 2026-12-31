@@ -1,0 +1,5 @@
+variant,answer_literal,SAWM_accepted,SAWM_calls,Embervy_accepted,Embervy_calls,SAWM_verdicts_in_order
+A,30 days.,10,10,10,10,Yes. Yes. Yes. Yes. Yes. Yes. Yes. Yes. Yes. Yes.
+B,**30 days**.,10,10,10,10,Yes. Yes. Yes. Yes. Yes. Yes. Yes. Yes. Yes. Yes.
+C,"30 days, from January 2 to February 1.",0,10,0,10,No No No. No No. No No No No No.
+D,"**30 days**, from January 2 to February 1.",2,10,0,10,No No Yes No No No No No Yes No
