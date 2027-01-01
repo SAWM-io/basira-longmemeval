@@ -1,15 +1,39 @@
 # SAWM & Basira Memory liquide — LongMemEval
 
-**98,4 % – 98,6 %** sur LongMemEval-S (500 questions), notés par le juge officiel GPT-4o.
-En production et disponible sur l'API Basira depuis le 31 octobre 2026.
-Chaque réponse est publiée ici, question par question, avec le verdict du juge : recomptez-les vous-même.
+## Basira et shmem avec Opus 5.6
 
-> **English summary.** SAWM & Basira Memory liquide (version 3, deep recall) scores **98.4 % – 98.6 %** on
-> LongMemEval-S (500 questions), graded by the official GPT-4o judge (`evaluate_qa.py`, unchanged), over two
-> independent judge passes. All 500 graded answers of every version are published per question, with an offline
-> recount script. With half the context (recall up to 160 memories, ~31,400 tokens), version 3 scores
-> 98.2 % – 98.4 %. Version 3 deep recall is in production and available on the Basira API since 31 October 2026: on 99 questions sent
-> through the production API, it scores 97/99 (98.0 %) on both judge passes.
+Sur les 500 questions de LongMemEval-S, **Basira obtient 496 bonnes réponses (99,2 %)**.
+[shmem en publie 492 (98,4 %)](https://github.com/second-moment-ai/shmem/blob/b984ab84dc6b45318f15d47c76874b927a153b40/benchmarks/results/lme_s_2026_12_pipeline/claude-opus-5-6.json)
+avec le même lecteur. Basira fournit une entrée plus courte dans **455 cas sur 500**.
+
+| Étude SAWM du 1er janvier 2027 | Basira adaptatif | shmem |
+|---|---:|---:|
+| Réponses validées | 496/500 | 492/500 |
+| Tokens d’entrée estimés avec `o200k_base` | 13 943 546 | 23 384 499 |
+| Questions de chronologie réussies | 132/133 | 130/133 |
+
+**40,37 % de tokens d’entrée en moins** selon notre estimation, soit 9 440 953 tokens sur les 500 questions.
+Les entrées shmem ont été reconstituées localement. Avec la même consigne temporelle des deux côtés,
+l’écart de volume reste de **40,36 %**. Ces chiffres ne permettent pas de chiffrer une économie de facturation.
+
+Les 500 réponses de Basira ont été générées à neuf à partir d’un classement archivé. La consigne de chronologie
+diffère de celle de shmem. L’écart de quatre réponses reste statistiquement incertain.
+
+[Lire le comparatif](comparisons/shmem/README.md) · [Voir les 500 résultats](comparisons/shmem/questions.csv) · [Vérifier les calculs](comparisons/shmem/README.md#verify-the-totals)
+
+> **English summary.** Basira scored **496/500** with Opus 5.6 versus **492/500** in shmem’s published run.
+> Basira used an estimated **40.37% fewer input tokens** than our local reconstruction of shmem’s inputs.
+> The estimate is **40.36%** when both inputs use the same question templates.
+> [Read the methods, limitations and results in English](comparisons/shmem/README.md).
+
+## Référence avec le juge officiel GPT-4o
+
+**98,4 % et 98,6 %** sur LongMemEval-S pour Basira v3 avec Opus 5.5 et jusqu’à 320 souvenirs.
+Les deux passes de GPT-4o portent sur les mêmes 500 réponses. Cette série reste distincte du comparatif
+avec Opus 5.6 et Sonnet 5. Les réponses et les verdicts de la série GPT-4o sont [disponibles ici](reponses/).
+
+> Basira v3 with Opus 5.5 scored **98.4% and 98.6%** across two official GPT-4o grading passes.
+> With up to 160 memories it scored **98.2% and 98.4%**. The production API check scored **97/99** on both passes.
 
 ![Évolution de Basira sur LongMemEval-S](assets/evolution-longmemeval.png)
 
@@ -26,6 +50,8 @@ utilisateur, soit environ 115 000 jetons. Il doit alors :
 - reconnaître quand l'information n'a jamais été donnée.
 
 ## Résultats
+
+Les tableaux suivants concernent les séries évaluées avec GPT-4o.
 
 | Version | Rappel de Basira | Lecteur | Juge, passe 1 | Juge, passe 2 | Contexte médian |
 |---|---|---|---|---|---|
@@ -66,7 +92,7 @@ historique écrit par l'API, rappel profond par l'API, même lecteur, même juge
 |---|---|---|
 | API Basira de production, 31 octobre 2026 | **98,0 % (97/99)** | **98,0 % (97/99)** |
 
-## Méthode
+## Méthode des séries GPT-4o
 
 - **Jeu** : LongMemEval-S, version « cleaned » publiée par les auteurs du test (500 questions).
 - **Mémoire** : une mémoire Basira neuve par question ; l'historique y est écrit message par message, avec ses dates.
@@ -83,7 +109,9 @@ historique écrit par l'API, rappel profond par l'API, même lecteur, même juge
 
 ## Recomptez vous-même
 
-Chaque réponse est publiée au format officiel de LongMemEval : `question_id`, `hypothesis`, `autoeval_label`.
+Pour le comparatif avec shmem, exécutez `python3 -I comparisons/shmem/verify.py` depuis la racine du dépôt.
+
+Pour les séries GPT-4o, chaque réponse est publiée au format officiel de LongMemEval : `question_id`, `hypothesis`, `autoeval_label`.
 
 ```sh
 cd juge
@@ -106,7 +134,10 @@ les fichiers publiés sont dans [`SHA256SUMS`](SHA256SUMS).
 
 | Fichier | Contenu |
 |---|---|
-| `resultats.json` | les chiffres ci-dessus, lisibles par une machine |
+| [comparisons/shmem/summary.json](comparisons/shmem/summary.json) | scores, écarts et volumes d’entrée estimés avec Opus 5.6 |
+| [comparisons/shmem/questions.csv](comparisons/shmem/questions.csv) | verdicts et volumes par question du comparatif |
+| [comparisons/shmem/verify.py](comparisons/shmem/verify.py) | vérification hors ligne des scores et des tokens du comparatif |
+| `resultats.json` | résultats des séries GPT-4o, lisibles par une machine |
 | `reponses/*.jsonl` | les 500 réponses jugées, par version et par passe du juge |
 | `reponses/v3-rappel-profond-160_*.jsonl` | les 500 réponses jugées de la version 3 avec deux fois moins de contexte |
 | `reponses/controle-api-production_*.jsonl` | les 99 réponses du contrôle par l'API de production, par passe du juge |

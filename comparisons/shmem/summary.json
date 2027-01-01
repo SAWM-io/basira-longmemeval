@@ -1,0 +1,90 @@
+{
+  "benchmark": "LongMemEval-S cleaned",
+  "scores": {
+    "questions": 500,
+    "basira_opus": 496,
+    "shmem_opus": 492,
+    "shmem_fable": 496
+  },
+  "categories": {
+    "knowledge-update": {
+      "questions": 78,
+      "basira_opus": 78,
+      "shmem_opus": 78,
+      "shmem_fable": 78
+    },
+    "multi-session": {
+      "questions": 133,
+      "basira_opus": 131,
+      "shmem_opus": 129,
+      "shmem_fable": 131
+    },
+    "single-session-assistant": {
+      "questions": 56,
+      "basira_opus": 56,
+      "shmem_opus": 56,
+      "shmem_fable": 56
+    },
+    "single-session-preference": {
+      "questions": 30,
+      "basira_opus": 29,
+      "shmem_opus": 30,
+      "shmem_fable": 30
+    },
+    "single-session-user": {
+      "questions": 70,
+      "basira_opus": 70,
+      "shmem_opus": 69,
+      "shmem_fable": 70
+    },
+    "temporal-reasoning": {
+      "questions": 133,
+      "basira_opus": 132,
+      "shmem_opus": 130,
+      "shmem_fable": 131
+    }
+  },
+  "grading": {
+    "exact": 101,
+    "sonnet": 399
+  },
+  "opus_pairs": {
+    "both": 491,
+    "basira_only": 5,
+    "shmem_only": 1,
+    "neither": 3,
+    "mcnemar_exact_two_sided": 0.21875
+  },
+  "excluding_empty_shmem_opus": {
+    "questions": 499,
+    "basira_opus": 495,
+    "shmem_opus": 492,
+    "shmem_fable": 495
+  },
+  "input_tokens_o200k_base": {
+    "evaluated_templates": {
+      "questions": 500,
+      "basira": 13943546,
+      "shmem_estimate": 23384499,
+      "difference": 9440953,
+      "reduction_percent": 40.3727,
+      "basira_shorter": 455
+    },
+    "common_template_estimate": {
+      "questions": 500,
+      "basira": 13943546,
+      "shmem_estimate": 23380368,
+      "difference": 9436822,
+      "reduction_percent": 40.3622,
+      "basira_shorter": 455
+    },
+    "matching_context_lengths": {
+      "questions": 404,
+      "basira": 11416742,
+      "shmem_estimate": 18879699,
+      "difference": 7462957,
+      "reduction_percent": 39.529,
+      "basira_shorter": 365
+    }
+  }
+}

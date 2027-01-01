@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="336" viewBox="0 0 1080 336" role="img" aria-labelledby="title description">
+  <title id="title">Estimated input tokens across 500 LongMemEval-S questions</title>
+  <desc id="description">Basira 13,943,546. Locally reconstructed shmem 23,384,499. Basira inputs were shorter for 455 questions. Both totals use o200k_base and exclude outputs and grading.</desc>
+  <rect width="1080" height="336" fill="#092b2b" rx="18"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#fbf8ef">
+    <text x="44" y="46" font-size="16" font-weight="700" fill="#96e2d3" letter-spacing="2">SAWM &amp; BASIRA  /  LONGMEMEVAL S</text>
+    <text x="1036" y="46" font-size="16" fill="#bcdad5" text-anchor="end">500 questions  ·  Opus 5.6</text>
+    <text x="42" y="102" font-family="Georgia, serif" font-size="40">Estimated reader input</text>
+    <text x="1036" y="102" text-anchor="end" font-size="29" fill="#96e2d3" font-weight="700">40.37% fewer tokens</text>
+    <g font-size="22" font-weight="700">
+      <text x="44" y="166">Basira</text>
+      <text x="44" y="230">shmem</text>
+      <rect x="201" y="143" width="616" height="28" fill="#234641" rx="4"/>
+      <rect x="201" y="143" width="367.30" height="28" fill="#96e2d3" rx="4"/>
+      <rect x="201" y="207" width="616" height="28" fill="#f3cb84" rx="4"/>
+      <text x="1036" y="166" text-anchor="end">13,943,546</text>
+      <text x="1036" y="230" text-anchor="end">23,384,499</text>
+    </g>
+    <path d="M44 265H1036" stroke="#38605e"/>
+    <text x="44" y="304" font-size="18" fill="#bcdad5">Local o200k_base counts include the question and instructions. The shmem input is reconstructed.</text>
+  </g>
+</svg>
